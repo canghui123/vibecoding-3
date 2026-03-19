@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 48% 97%;
+    --foreground: 222 40% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 14%;
+    --primary: 222 49% 18%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 222 40% 14%;
+    --muted: 213 32% 94%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 210 40% 98%;
+    --accent-foreground: 222 40% 14%;
+    --border: 214 24% 88%;
+    --input: 214 24% 88%;
+    --ring: 214 78% 56%;
+    --success: 151 55% 44%;
+    --warning: 35 90% 58%;
+    --danger: 354 72% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(182, 205, 255, 0.42), transparent 24%),
+      radial-gradient(circle at 82% 10%, rgba(255, 235, 206, 0.9), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 248, 252, 0.98));
+  }
+
+  ::selection {
+    background: rgba(92, 129, 255, 0.18);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid-overlay {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  }
+}
+
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.34);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
